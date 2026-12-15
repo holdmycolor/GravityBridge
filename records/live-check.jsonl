@@ -1,0 +1,6 @@
+{"time": "2026-12-14T04:13:38.701Z", "run": "c38e36bf-f6cb-4772-b62f-1997221cded9", "event": "send_permitted", "model": "gw-4-neon", "reasoning_effort": "low"}
+{"time": "2026-12-14T04:13:42.959Z", "run": "c38e36bf-f6cb-4772-b62f-1997221cded9", "event": "response_received", "model": "gw-4-neon", "reasoning_effort": "low"}
+{"time": "2026-12-14T04:13:42.964Z", "run": "c38e36bf-f6cb-4772-b62f-1997221cded9", "event": "verified", "model": "gw-4-neon", "reasoning_effort": "low"}
+{"time": "2026-12-14T04:13:50.627Z", "run": "c38e36bf-f6cb-4772-b62f-1997221cded9", "event": "send_permitted", "model": "gw-4-hydrogen", "reasoning_effort": "medium"}
+{"time": "2026-12-14T04:13:53.603Z", "run": "c38e36bf-f6cb-4772-b62f-1997221cded9", "event": "response_received", "model": "gw-4-hydrogen", "reasoning_effort": "medium"}
+{"time": "2026-12-14T04:13:53.605Z", "run": "c38e36bf-f6cb-4772-b62f-1997221cded9", "event": "verified", "model": "gw-4-hydrogen", "reasoning_effort": "medium"}

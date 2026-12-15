@@ -1,0 +1,9 @@
+{"step": "start", "live": true}
+{"step": "proxy_request", "round": 1, "linkedResults": 0}
+{"step": "executed", "name": "sample_read", "id": "call_a5b8345d", "content": "699933f2"}
+{"step": "proxy_request", "round": 2, "linkedResults": 1}
+{"step": "executed", "name": "sample_write", "id": "call_fc895311", "content": "ok"}
+{"step": "proxy_request", "round": 3, "linkedResults": 2}
+{"step": "executed", "name": "sample_read", "id": "call_962bdf63", "content": "done-699933f2"}
+{"step": "proxy_request", "round": 4, "linkedResults": 3}
+{"step": "verified", "answer": "done-699933f2", "uniqueCalls": 3}

@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8">
+<button id="temp" aria-label="开启临时对话">临时</button>
+<button id="pick" aria-label="打开模式选择器" aria-expanded="false">选择</button>
+<div id="menu"></div><div id="box" contenteditable="true" role="textbox"></div>
+<button aria-label="发送" id="send">发送</button>
+<script>
+let model='Neon',effort='高';
+temp.onclick=()=>temp.ariaLabel='关闭临时对话';
+function closeMenu(){menu.replaceChildren();pick.ariaExpanded='false';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+function option(label,selected,choose,locked=false){
+ const el=document.createElement('button');el.role='menuitemradio';el.ariaChecked=String(selected);
+ el.textContent=label;el.onclick=()=>{choose();closeMenu()};
+ if(locked)el.innerHTML+='<mat-icon data-mat-icon-name="lock"></mat-icon>';
+ menu.append(el);
+}
+pick.onclick=()=>{
+ closeMenu();pick.ariaExpanded='true';
+ for(const name of ['Neon','Hydrogen','Carbon'])option('模型 4 '+name,name===model,()=>model=name,name==='Carbon');
+ const item=document.createElement('button');item.role='menuitem';item.textContent='思考等级';
+ item.onclick=()=>{item.ariaExpanded='true';for(const n of ['低','中','高'])option(n+' 档',n===effort,()=>{if(!location.search)effort=n})};
+ menu.append(item);
+};
+send.onclick=async()=>{
+ send.ariaLabel='停止回答';
+ const data=JSON.parse(box.innerText.trim().split('\n').at(-1));
+ const input=data.messages.at(-1);
+ const key='gw-4-'+model.toLowerCase()+' / '+({低:'low',中:'medium',高:'high'})[effort];
+ const answer=input.role==='tool'?{answer:input.content}:data.tools.length?
+ {tool:'fixture_read',args:{path:'fixture.txt'}}:{answer:'[GravityBridge 本地模拟] '+key};
+ const msg=document.createElement('model-response');msg.innerHTML='<message-content>...</message-content>';
+ document.body.append(msg);
+ await fetch('/sent',{method:'POST',body:key});
+ if(input.content==='stale-stop'){
+   msg.innerHTML='<model-thoughts><message-content>{"answer":"WRONG"}</message-content></model-thoughts>'+
+     '<message-content><pre><code></code></pre></message-content><message-actions>复制</message-actions>';
+   msg.querySelector('code').textContent=JSON.stringify(answer);
+   return;
+ }
+ if(input.content==='alternate'){
+   msg.innerHTML='<div class="model-response-text"><div class="markdown"></div></div>';
+   msg.querySelector('.markdown').textContent=JSON.stringify(answer);
+   send.ariaLabel='发送';
+   return;
+ }
+ if(input.content==='partial'){
+   msg.firstChild.innerText='{"answer":"EARLY"}';
+   await new Promise(done=>setTimeout(done,2200));
+ }
+ if(input.content==='thinking-only'){
+   msg.innerHTML='<model-thoughts><message-content>{"answer":"WRONG"}</message-content></model-thoughts>';
+   send.ariaLabel='发送';
+   return;
+ }
+ if(input.content==='local'&&!data.tools.length){
+   msg.firstChild.innerText='模拟思考区';
+   msg.append(document.createElement('message-content'));
+ }
+ msg.lastChild.innerText=JSON.stringify(answer);send.ariaLabel='发送';
+};
+</script>
